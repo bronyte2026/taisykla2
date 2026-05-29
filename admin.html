@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+
+<meta charset="UTF-8" />
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+/>
+
+<title>
+    Projektų administravimas
+</title>
+
+<link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+/>
+
+<link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+/>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+/>
+
+<link
+    rel="stylesheet"
+    href="css/admin.css"
+/>
+
+</head>
+
+<body>
+
+<div class="admin-app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            Taisykla Admin
+        </div>
+
+        <div class="sidebar-section">
+
+            <div class="sidebar-label">
+                Kategorijos
+            </div>
+
+            <div
+                class="category-filters"
+                id="categoryFilters"
+            >
+            </div>
+
+        </div>
+
+        <div class="sidebar-section">
+
+            <div class="sidebar-label">
+                Projektai
+            </div>
+
+            <div
+                class="sidebar-projects"
+                id="sidebarProjects"
+            >
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>
+                    Projektų valdymas
+                </h1>
+
+                <p>
+                    Įkelkite, redaguokite ir tvarkykite projektus
+                </p>
+
+            </div>
+
+            <button
+                class="add-project-btn"
+                id="openCreateModal"
+            >
+                +
+            </button>
+
+        </header>
+
+        <!-- GRID -->
+
+        <section
+            class="projects-grid"
+            id="projectsGrid"
+        >
+        </section>
+
+    </main>
+
+</div>
+
+<!-- MODAL -->
+
+<div
+    class="modal"
+    id="projectModal"
+>
+
+    <div class="modal-box">
+
+        <!-- HEADER -->
+
+        <div class="modal-header">
+
+            <div>
+
+                <div class="modal-kicker">
+                    PROJEKTAS
+                </div>
+
+                <h2 id="modalTitle">
+                    Naujas projektas
+                </h2>
+
+            </div>
+
+            <button
+                class="close-btn"
+                id="closeModal"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <!-- FORM -->
+
+        <form
+            id="projectForm"
+            class="project-form"
+        >
+
+            <input
+                type="hidden"
+                id="editFolder"
+            />
+
+            <!-- TITLE -->
+
+            <div class="form-group">
+
+                <label>
+                    Projekto pavadinimas
+                </label>
+
+                <input
+                    type="text"
+                    id="title"
+                    required
+                />
+
+            </div>
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group">
+
+                <label>
+                    Aprašymas
+                </label>
+
+                <textarea
+                    id="description"
+                    rows="4"
+                ></textarea>
+
+            </div>
+
+            <!-- CATEGORY -->
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>
+                        Kategorija
+                    </label>
+
+                    <select id="category">
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Nauja kategorija
+                    </label>
+
+                    <input
+                        type="text"
+                        id="newCategory"
+                        placeholder="Pvz: sofos"
+                    />
+
+                </div>
+
+            </div>
+
+            <!-- BEFORE -->
+
+            <div class="upload-section">
+
+                <div class="upload-title">
+                    PRIEŠ nuotraukos
+                </div>
+
+                <label class="upload-dropzone">
+
+                    <input
+                        type="file"
+                        id="beforeImages"
+                        multiple
+                        accept="image/*"
+                    />
+
+                    <span>
+                        Spauskite arba tempkite failus
+                    </span>
+
+                </label>
+
+                <div
+                    class="image-manager"
+                    id="beforePreview"
+                >
+                </div>
+
+            </div>
+
+            <!-- AFTER -->
+
+            <div class="upload-section">
+
+                <div class="upload-title">
+                    PO nuotraukos
+                </div>
+
+                <label class="upload-dropzone">
+
+                    <input
+                        type="file"
+                        id="afterImages"
+                        multiple
+                        accept="image/*"
+                    />
+
+                    <span>
+                        Spauskite arba tempkite failus
+                    </span>
+
+                </label>
+
+                <div
+                    class="image-manager"
+                    id="afterPreview"
+                >
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="delete-btn"
+                    id="deleteProjectBtn"
+                >
+                    Ištrinti
+                </button>
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+                    Išsaugoti
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- SORTABLE -->
+
+<script src="js/vendor/Sortable.min.js"></script>
+
+<script src="js/admin.js"></script>
+
+</body>
+</html>
